@@ -1,0 +1,39 @@
+# Portfolio · Rayan Baidah
+
+Portfolio d'étudiant en BTS SIO option SISR : réseaux, systèmes, Active Directory, GLPI, cybersécurité.
+
+Site statique (un seul `index.html`, sans dépendance), hébergé avec GitHub Pages.
+
+## Mettre le site en ligne
+
+1. Crée un dépôt public nommé **`TON-PSEUDO.github.io`** (remplace par ton pseudo GitHub).
+2. Dépose dans le dépôt : `index.html`, `README.md`, `cv.pdf` et le dossier `docs/`.
+3. Va dans **Settings → Pages**, choisis la branche `main` et le dossier `/ (root)`, puis enregistre.
+4. Au bout d'une minute, le site est en ligne sur `https://TON-PSEUDO.github.io`.
+
+## Fichiers PDF à ajouter
+
+Récupère tes PDF depuis ton site Wix et renomme-les exactement comme ci-dessous.
+
+| Fichier | Contenu |
+|---|---|
+| `cv.pdf` | CV (à la racine du dépôt) |
+| `docs/redondance-stp.pdf` | Redondance LAN / Spanning Tree |
+| `docs/vlan-packet-tracer.pdf` | Architecture réseau et VLAN |
+| `docs/ad-ws2025-gpo-securite.pdf` | AD sous Windows Server 2025, GPO et sécurité |
+| `docs/ad-ws2016.pdf` | AD sous Windows Server 2016 |
+| `docs/ad-gpo.pdf` | Active Directory et stratégies de groupe |
+| `docs/glpi-installation.pdf` | Installation de GLPI |
+| `docs/glpi-tickets.pdf` | Gestion des tickets GLPI |
+| `docs/wireshark.pdf` | Analyse réseau avec Wireshark |
+| `docs/powershell-fichiers.pdf` | Gestion de fichiers avec PowerShell |
+
+## Ajouter un projet
+
+Dans `index.html`, cherche le tableau `const P=[` en bas du fichier et ajoute une ligne sur le même modèle :
+
+```js
+{t:"Titre",d:"Description courte",ctx:"Contexte",tags:["Réseau"],f:"docs/mon-fichier.pdf"},
+```
+
+Catégories disponibles : `Réseau`, `Systèmes`, `Support`, `Sécurité`, `Scripts`.
