@@ -24,6 +24,7 @@ Récupère tes PDF depuis ton site Wix et renomme-les exactement comme ci-dessou
 | `docs/ad-ws2025-gpo-securite.pdf` | AD sous Windows Server 2025, GPO et sécurité |
 | `docs/ad-ws2016.pdf` | AD sous Windows Server 2016 |
 | `docs/ad-gpo.pdf` | Active Directory et stratégies de groupe |
+| `docs/profils-itinerants-ad.pdf` | Profils itinérants Active Directory |
 | `docs/glpi-installation.pdf` | Installation de GLPI |
 | `docs/glpi12-xampp-glpi-agent.pdf` | GLPI 12 sous XAMPP et inventaire avec GLPI Agent |
 | `docs/glpi-tickets.pdf` | Gestion des tickets GLPI |
