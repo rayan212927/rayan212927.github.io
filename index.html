@@ -93,6 +93,25 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px s
 .pj a.doc{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none;border-bottom:2px solid currentColor}
 .empty{padding:24px;border:2px dashed var(--line);border-radius:8px;color:var(--mute)}
 
+.comp{display:flex;gap:6px;flex-wrap:wrap}
+.comp span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px;background:var(--pink);color:var(--pink-ink)}
+.pj.feat .comp span{background:#fff;color:#0b0b0b}
+.pj a.doc2{font-weight:500;font-size:15px;margin-top:-4px}
+/* synthèse E5 */
+.synth{border-top:2px solid var(--line)}
+.syn-scroll{overflow-x:auto;border:2px solid var(--line);border-radius:8px}
+.syn{border-collapse:collapse;width:100%;min-width:820px;font-size:15px}
+.syn th,.syn td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:center;vertical-align:middle}
+.syn thead th{background:var(--ink);color:var(--bg);font-weight:700;vertical-align:bottom}
+.syn thead th span{display:block;font-size:16px;font-weight:800}
+.syn thead th small{display:block;font-size:11px;font-weight:500;line-height:1.25;max-width:13ch;margin:0 auto}
+.syn thead th:first-child,.syn tbody th,.syn tfoot th{text-align:left}
+.syn tbody th{font-weight:500}
+.syn tbody th a{text-decoration:none;border-bottom:1px solid currentColor}
+.syn td.ok{color:var(--em);font-weight:800;font-size:18px}
+.syn tbody tr:nth-child(even){background:var(--soft)}
+.syn tfoot th,.syn tfoot td{font-weight:800;border-bottom:0;background:var(--soft)}
+.syn tfoot td.gap{color:#c2185b;font-size:13px}
 /* parcours */
 .tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
 .tl h3{font-size:24px;margin-bottom:18px}
@@ -153,6 +172,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#apropos">À propos</a>
       <a href="#competences">Compétences</a>
       <a href="#projets">Projets</a>
+      <a href="#synthese">Synthèse E5</a>
       <a href="#parcours">Parcours</a>
       <a href="#veille">Veille</a>
       <a href="#bts">BTS SIO</a>
@@ -250,6 +270,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
+<section class="band synth" id="synthese">
+  <div class="wrap">
+    <h2>Tableau de synthèse · Épreuve E5</h2>
+    <p style="margin-bottom:24px">Chaque réalisation du portfolio et les compétences du bloc 1 « Support et mise à disposition de services informatiques » qu'elle mobilise.</p>
+    <div class="syn-scroll"><table class="syn"><thead id="synHead"></thead><tbody id="synBody"></tbody><tfoot id="synFoot"></tfoot></table></div>
+  </div>
+</section>
+
 <section class="band" id="parcours" style="border-top:2px solid var(--line)">
   <div class="wrap">
     <h2>Parcours</h2>
@@ -338,20 +366,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const P=[
- {t:"Redondance d'un réseau local avec Spanning Tree",d:"Garantir la continuité de service d'un LAN en doublant les liens entre commutateurs, sans créer de boucle.",ctx:"Tutoriel réseau",tags:["Réseau"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_58fe976230524779a6bde502df0abc9d.pdf",feat:true},
- {t:"Architecture réseau et VLAN",d:"Configuration de VLAN pour segmenter un réseau, maquetté sous Cisco Packet Tracer.",ctx:"Cisco Packet Tracer",tags:["Réseau"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_ecb207ff83aa454fb4263421f8bf1e6d.pdf"},
- {t:"Téléphonie IP (VoIP) sous Cisco Packet Tracer",d:"Mise en place de la téléphonie IP avec un routeur 2811 (CME), un switch 2960 et deux téléphones IP 7960 : DHCP avec option 150, telephony-service, numéros ephone-dn et voice VLAN. Avec les vérifications et un tableau de dépannage.",ctx:"Cisco Packet Tracer",tags:["Réseau"],f:"docs/voip-packet-tracer.pdf"},
- {t:"VLAN et routage inter-VLAN sous Packet Tracer",d:"Segmentation du réseau de la MSAP en 4 VLAN, trunks entre commutateurs et routage inter-VLAN par sous-interfaces dot1Q sur le routeur. Avec les tests de validation et un tableau de dépannage des erreurs rencontrées.",ctx:"TP BTS SIO SISR · Cisco Packet Tracer",tags:["Réseau"],f:"docs/vlan-routage-inter-vlan-msap.pdf"},
- {t:"Mise en place et administration d'Active Directory sous Windows Server 2025",d:"Déploiement d'un domaine avec un focus sur les stratégies de groupe (GPO) et la sécurité.",ctx:"TP BTS SIO SISR",tags:["Systèmes","Sécurité"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_fffb29078b5343548474a99b0cd28260.pdf"},
- {t:"Active Directory sous Windows Server 2016",d:"Configuration DNS, comptes utilisateurs itinérants et groupes AD, jonction d'un poste Windows 11 au domaine, dossier partagé monté en lecteur réseau.",ctx:"TP Lycée Paul Lapie",tags:["Systèmes"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_0177657fb6fc4af9be107df18b0f6d12.pdf"},
- {t:"Profils itinérants Active Directory",d:"Mise en place des profils itinérants sous Windows Server : groupe de sécurité, partage masqué, droits NTFS, GPO pour les administrateurs, affectation à un utilisateur et test depuis un poste client.",ctx:"TP BTS SIO SISR · Windows Server",tags:["Systèmes"],f:"docs/profils-itinerants-ad.pdf"},
- {t:"Active Directory et stratégies de groupe",d:"Création d'un annuaire et application de stratégies de groupe aux utilisateurs et aux postes.",ctx:"Tutoriel système",tags:["Systèmes"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_869be39fae7b49308fe3697161ba9a35.pdf"},
- {t:"Installation de GLPI pour la gestion de parc",d:"Installation de GLPI sur une machine virtuelle Debian pour inventorier et gérer un parc informatique.",ctx:"Debian · machine virtuelle",tags:["Support","Systèmes"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_e0b73efd9a82499885cee0bdd1009037.pdf"},
- {t:"GLPI 12 sous XAMPP et inventaire avec GLPI Agent",d:"Installation de GLPI 12 sur un serveur Windows avec XAMPP, puis inventaire automatique d'un serveur et d'un poste client avec GLPI Agent, sans plugin. Avec un tableau de dépannage des erreurs rencontrées.",ctx:"TP BTS SIO SISR · Windows",tags:["Support","Systèmes"],f:"docs/glpi12-xampp-glpi-agent.pdf"},
- {t:"Gestion des tickets d'incident dans GLPI",d:"Comment un administrateur réseau reçoit, traite et clôture les tickets des utilisateurs.",ctx:"Support utilisateurs",tags:["Support"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_d4b0bb731a2541e19f61f9ace0c27c6c.pdf"},
- {t:"Analyse réseau avec Wireshark",d:"Guide pas à pas pour capturer et analyser du trafic, pour débutants comme pour utilisateurs avancés.",ctx:"Analyse de trames",tags:["Réseau","Sécurité"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_aef59f90ade14703b68fe382909816b0.pdf"},
- {t:"Gestion de fichiers et dossiers avec PowerShell",d:"Découverte de PowerShell : créer, déplacer, copier et supprimer fichiers et dossiers en ligne de commande.",ctx:"Découverte PowerShell",tags:["Scripts"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_efb1aee4859e41eb9bd795913a30538e.pdf"}
+ {t:"Redondance d'un réseau local avec Spanning Tree",c:[1,5],d:"Garantir la continuité de service d'un LAN en doublant les liens entre commutateurs, sans créer de boucle.",ctx:"Tutoriel réseau",tags:["Réseau"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_58fe976230524779a6bde502df0abc9d.pdf",feat:true},
+ {t:"Téléphonie IP (VoIP) sous Cisco Packet Tracer",c:[1,5],d:"Mise en place de la téléphonie IP avec un routeur 2811 (CME), un switch 2960 et deux téléphones IP 7960 : DHCP avec option 150, telephony-service, numéros ephone-dn et voice VLAN. Avec les vérifications et un tableau de dépannage.",ctx:"Cisco Packet Tracer",tags:["Réseau"],f:"docs/voip-packet-tracer.pdf"},
+ {t:"VLAN et routage inter-VLAN sous Packet Tracer",c:[1,2,5],d:"Segmentation du réseau de la MSAP en 4 VLAN, trunks entre commutateurs et routage inter-VLAN par sous-interfaces dot1Q sur le routeur. Avec les tests de validation et un tableau de dépannage des erreurs rencontrées.",ctx:"TP BTS SIO SISR · Cisco Packet Tracer",tags:["Réseau"],f:"docs/vlan-routage-inter-vlan-msap.pdf",f2:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_ecb207ff83aa454fb4263421f8bf1e6d.pdf",f2t:"Tuto complémentaire : architecture réseau et VLAN"},
+ {t:"Mise en place et administration d'Active Directory sous Windows Server 2025",c:[1,5],d:"Déploiement d'un domaine avec un focus sur les stratégies de groupe (GPO) et la sécurité.",ctx:"TP BTS SIO SISR",tags:["Systèmes","Sécurité"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_fffb29078b5343548474a99b0cd28260.pdf"},
+ {t:"Active Directory sous Windows Server 2016",c:[1,5],d:"Configuration DNS, comptes utilisateurs itinérants et groupes AD, jonction d'un poste Windows 11 au domaine, dossier partagé monté en lecteur réseau.",ctx:"TP Lycée Paul Lapie",tags:["Systèmes"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_0177657fb6fc4af9be107df18b0f6d12.pdf"},
+ {t:"Profils itinérants Active Directory",c:[1,5],d:"Mise en place des profils itinérants sous Windows Server : groupe de sécurité, partage masqué, droits NTFS, GPO pour les administrateurs, affectation à un utilisateur et test depuis un poste client.",ctx:"TP BTS SIO SISR · Windows Server",tags:["Systèmes"],f:"docs/profils-itinerants-ad.pdf"},
+ {t:"Active Directory et stratégies de groupe",c:[1,5],d:"Création d'un annuaire et application de stratégies de groupe aux utilisateurs et aux postes.",ctx:"Tutoriel système",tags:["Systèmes"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_869be39fae7b49308fe3697161ba9a35.pdf"},
+ {t:"Installation de GLPI pour la gestion de parc",c:[1,5],d:"Installation de GLPI sur une machine virtuelle Debian pour inventorier et gérer un parc informatique.",ctx:"Debian · machine virtuelle",tags:["Support","Systèmes"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_e0b73efd9a82499885cee0bdd1009037.pdf"},
+ {t:"GLPI 12 sous XAMPP et inventaire avec GLPI Agent",c:[1,2,5],d:"Installation de GLPI 12 sur un serveur Windows avec XAMPP, puis inventaire automatique d'un serveur et d'un poste client avec GLPI Agent, sans plugin. Avec un tableau de dépannage des erreurs rencontrées.",ctx:"TP BTS SIO SISR · Windows",tags:["Support","Systèmes"],f:"docs/glpi12-xampp-glpi-agent.pdf"},
+ {t:"Gestion des tickets d'incident dans GLPI",c:[2],d:"Comment un administrateur réseau reçoit, traite et clôture les tickets des utilisateurs.",ctx:"Support utilisateurs",tags:["Support"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_d4b0bb731a2541e19f61f9ace0c27c6c.pdf"},
+ {t:"Analyse réseau avec Wireshark",c:[2,6],d:"Guide pas à pas pour capturer et analyser du trafic, pour débutants comme pour utilisateurs avancés.",ctx:"Analyse de trames",tags:["Réseau","Sécurité"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_aef59f90ade14703b68fe382909816b0.pdf"},
+ {t:"Portfolio en ligne sur GitHub Pages",c:[3,6],d:"Conception et publication de ce portfolio : site statique en HTML, CSS et JavaScript, versionné avec Git et hébergé sur GitHub Pages, mis à jour à chaque nouvelle réalisation.",ctx:"Présence en ligne · GitHub",tags:["Scripts"],f:"https://github.com/rayan212927/rayan212927.github.io",ft:"Voir le dépôt GitHub →"},
+ {t:"Gestion de fichiers et dossiers avec PowerShell",c:[1,6],d:"Découverte de PowerShell : créer, déplacer, copier et supprimer fichiers et dossiers en ligne de commande.",ctx:"Découverte PowerShell",tags:["Scripts"],f:"https://7406f980-9f4d-4f8b-ac3a-ebada44dac23.filesusr.com/ugd/bbe123_efb1aee4859e41eb9bd795913a30538e.pdf"}
 ];
+const K=["Gérer le patrimoine informatique","Répondre aux incidents et aux demandes d'assistance et d'évolution","Développer la présence en ligne de l'organisation","Travailler en mode projet","Mettre à disposition des utilisateurs un service informatique","Organiser son développement professionnel"];
+const KS=["Patrimoine","Incidents et demandes","Présence en ligne","Mode projet","Service aux utilisateurs","Développement pro"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cats=["Tous","Réseau","Systèmes","Support","Sécurité","Scripts"];
 const fl=document.getElementById("filters"),gr=document.getElementById("pjGrid");
@@ -362,11 +392,17 @@ const render=()=>{
   gr.innerHTML=list.length?list.map(p=>`<article class="pj${p.feat&&cur==="Tous"?" feat":""}">
     <span class="ctx">${esc(p.ctx)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
     <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
-    <a class="doc" href="${esc(p.f)}" target="_blank" rel="noopener">Lire le tutoriel (PDF) →</a></article>`).join("")
+    <div class="comp" aria-label="Compétences du bloc 1">${p.c.map(n=>`<span title="${esc(K[n-1])}">C${n} · ${esc(KS[n-1])}</span>`).join("")}</div>
+    <a class="doc" href="${esc(p.f)}" target="_blank" rel="noopener">${esc(p.ft||"Lire le tutoriel (PDF) →")}</a>${p.f2?`<a class="doc doc2" href="${esc(p.f2)}" target="_blank" rel="noopener">${esc(p.f2t)} →</a>`:""}</article>`).join("")
     :`<p class="empty">Aucun projet dans cette catégorie.</p>`;
 };
 fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;render();});
 render();
+const rows=[...P.map(p=>({t:p.t,c:p.c,h:p.f})),{t:"Veille technologique : la menace cyber en France",c:[6],h:"#veille"}];
+const th=document.getElementById("synHead"),tb=document.getElementById("synBody"),tf=document.getElementById("synFoot");
+th.innerHTML=`<tr><th scope="col">Réalisation</th>${K.map((k,i)=>`<th scope="col" title="${esc(k)}"><span>C${i+1}</span><small>${esc(k)}</small></th>`).join("")}</tr>`;
+tb.innerHTML=rows.map(r=>`<tr><th scope="row"><a href="${esc(r.h)}"${r.h[0]==="#"?"":' target="_blank" rel="noopener"'}>${esc(r.t)}</a></th>${K.map((k,i)=>r.c.includes(i+1)?`<td class="ok" aria-label="Oui">✓</td>`:`<td aria-label="Non"></td>`).join("")}</tr>`).join("");
+tf.innerHTML=`<tr><th scope="row">Nombre de réalisations</th>${K.map((k,i)=>{const n=rows.filter(r=>r.c.includes(i+1)).length;return `<td class="${n?"":"gap"}">${n||"à couvrir"}</td>`}).join("")}</tr>`;
 const nav=document.getElementById("nav"),mb=document.getElementById("menuBtn");
 mb.addEventListener("click",()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o);});
 nav.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");mb.setAttribute("aria-expanded","false");}));

@@ -37,7 +37,18 @@ Récupère tes PDF depuis ton site Wix et renomme-les exactement comme ci-dessou
 Dans `index.html`, cherche le tableau `const P=[` en bas du fichier et ajoute une ligne sur le même modèle :
 
 ```js
-{t:"Titre",d:"Description courte",ctx:"Contexte",tags:["Réseau"],f:"docs/mon-fichier.pdf"},
+{t:"Titre",c:[1,5],d:"Description courte",ctx:"Contexte",tags:["Réseau"],f:"docs/mon-fichier.pdf"},
 ```
 
 Catégories disponibles : `Réseau`, `Systèmes`, `Support`, `Sécurité`, `Scripts`.
+
+`c` liste les compétences du bloc 1 mobilisées. Le tableau de synthèse E5 du site se met à jour tout seul :
+
+| N° | Compétence |
+|---|---|
+| 1 | Gérer le patrimoine informatique |
+| 2 | Répondre aux incidents et aux demandes d'assistance et d'évolution |
+| 3 | Développer la présence en ligne de l'organisation |
+| 4 | Travailler en mode projet |
+| 5 | Mettre à disposition des utilisateurs un service informatique |
+| 6 | Organiser son développement professionnel |
