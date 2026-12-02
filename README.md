@@ -24,6 +24,7 @@ Récupère tes PDF depuis ton site Wix et renomme-les exactement comme ci-dessou
 | `docs/ad-ws2016.pdf` | AD sous Windows Server 2016 |
 | `docs/ad-gpo.pdf` | Active Directory et stratégies de groupe |
 | `docs/glpi-installation.pdf` | Installation de GLPI |
+| `docs/glpi12-xampp-glpi-agent.pdf` | GLPI 12 sous XAMPP et inventaire avec GLPI Agent |
 | `docs/glpi-tickets.pdf` | Gestion des tickets GLPI |
 | `docs/wireshark.pdf` | Analyse réseau avec Wireshark |
 | `docs/powershell-fichiers.pdf` | Gestion de fichiers avec PowerShell |
