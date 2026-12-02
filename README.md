@@ -21,6 +21,7 @@ Récupère tes PDF depuis ton site Wix et renomme-les exactement comme ci-dessou
 | `docs/redondance-stp.pdf` | Redondance LAN / Spanning Tree |
 | `docs/vlan-packet-tracer.pdf` | Architecture réseau et VLAN |
 | `docs/voip-packet-tracer.pdf` | Téléphonie IP (VoIP) sous Cisco Packet Tracer |
+| `docs/vlan-routage-inter-vlan-msap.pdf` | VLAN et routage inter-VLAN sous Packet Tracer (MSAP) |
 | `docs/ad-ws2025-gpo-securite.pdf` | AD sous Windows Server 2025, GPO et sécurité |
 | `docs/ad-ws2016.pdf` | AD sous Windows Server 2016 |
 | `docs/ad-gpo.pdf` | Active Directory et stratégies de groupe |
