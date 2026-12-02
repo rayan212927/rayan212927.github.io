@@ -135,7 +135,12 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px s
 .box{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:22px}
 .box h3{margin-bottom:12px}
 .box ul{margin:0;padding-left:20px}.box li{margin-bottom:8px;font-size:16px}
-.src{font-size:14px;color:var(--mute);margin-top:18px}
+.src{font-size:14px;color:var(--mute);margin-top:18px;max-width:none}
+.vt{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.vt:first-of-type{border-top:0;padding-top:0}
+.vt time{font-weight:800;font-size:14px;color:var(--em);white-space:nowrap}
+.vt p{font-size:15px;margin:0}
+@media(max-width:480px){.vt{grid-template-columns:1fr;gap:2px}}
 @media(max-width:800px){.v-head,.v-cols{grid-template-columns:1fr}}
 
 /* bts */
@@ -300,29 +305,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="band veille" id="veille">
   <div class="wrap">
     <div class="v-head">
-      <h2 style="margin:0">Veille : la menace cyber en France en 2025</h2>
-      <p>Synthèse du rapport d'activité 2025 de Cybermalveillance.gouv.fr, le dispositif national d'assistance aux victimes.</p>
+      <h2 style="margin:0">Veille : la cybermenace en France en 2026</h2>
+      <p>Mise à jour le 2 décembre 2026. Je suis l'actualité via les alertes du CERT-FR, le site de l'ANSSI (cyber.gouv.fr) et des médias spécialisés (IT-Connect, Next), regroupés dans un lecteur de flux RSS.</p>
     </div>
     <div class="kpis">
-      <div class="kpi"><strong>500 000+</strong><span>victimes assistées en 2025, environ +20 %</span></div>
-      <div class="kpi"><strong>+107 %</strong><span>de demandes d'aide liées aux fuites de données</span></div>
-      <div class="kpi"><strong>+70 %</strong><span>d'hameçonnage, par SMS, e-mail ou appel</span></div>
-      <div class="kpi"><strong>+277 %</strong><span>d'arnaques aux faux placements</span></div>
+      <div class="kpi"><strong>~700</strong><span>supermarchés touchés le 12 octobre via leurs contrôleurs de froid</span></div>
+      <div class="kpi"><strong>11,7 M</strong><span>comptes exposés lors de l'intrusion sur le portail de l'ANTS en avril</span></div>
+      <div class="kpi"><strong>25 / 30</strong><span>académies visées entre juillet et septembre</span></div>
+      <div class="kpi"><strong>~20 000</strong><span>organisations concernées par la future loi Résilience (NIS2)</span></div>
     </div>
     <div class="v-cols">
-      <div class="box"><h3>Attaques marquantes</h3><ul>
-        <li><b>France Travail</b> : trois attaques, 1,6 million de jeunes exposés via les Missions Locales</li>
-        <li><b>Ministère des Sports</b> : 3,5 millions de foyers touchés via le Pass'Sport</li>
-        <li><b>Bouygues Telecom</b> : 6,4 millions de comptes clients exposés</li>
-        <li><b>Ministère de l'Intérieur</b> : données d'agents et fichiers sensibles visés</li>
-      </ul></div>
-      <div class="box"><h3>Ce que j'en retiens</h3><ul>
-        <li>Les fuites de données ont des suites concrètes : arnaques ciblées, faux conseillers bancaires (+159 %), fraudes au virement (+170 %).</li>
-        <li>Un mot de passe unique par site et la double authentification restent les premières protections.</li>
-        <li>Ne jamais cliquer sur un lien suspect, et mettre ses appareils à jour régulièrement.</li>
-      </ul></div>
+      <div class="box"><h3>Ce qui s'est passé en 2026</h3>
+        <div class="vt"><time>18 févr.</time><p><b>Fichier Ficoba (impôts)</b> : coordonnées bancaires de 1,2 million de comptes dérobées.</p></div>
+        <div class="vt"><time>20 avr.</time><p><b>ANTS</b> : 11,7 millions de comptes du portail des titres d'identité concernés. Un suspect est interpellé le 25 avril.</p></div>
+        <div class="vt"><time>juil. → sept.</time><p><b>Éducation nationale</b> : l'attaquant passe d'un compte volé à l'autre et touche 25 académies sur 30.</p></div>
+        <div class="vt"><time>14 août</time><p><b>DGFiP</b> : données fiscales et cadastrales de 678 000 particuliers et professionnels consultées et extraites.</p></div>
+        <div class="vt"><time>12 oct.</time><p><b>Grande distribution</b> : le dégivrage des frigos de ~700 magasins est poussé à haute température. Pertes de marchandises et au moins 15 départs de feu.</p></div>
+        <div class="vt"><time>9 nov.</time><p><b>Attribution</b> : la France désigne l'Iran, via l'unité Shahid Kaveh des Gardiens de la révolution, et convoque son ambassadeur.</p></div>
+        <div class="vt"><time>17 nov.</time><p><b>Loi Résilience</b> : adoptée en première lecture à l'Assemblée. Elle transpose NIS2, avec plus de deux ans de retard.</p></div>
+        <div class="vt"><time>19 nov.</time><p><b>Premier ministre</b> : la menace est jugée « grave et inédite ». Chaque ministère devra consacrer 5 % de son budget numérique à la cyber dès 2027.</p></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="box"><h3>Ce que j'en retiens pour un admin SISR</h3><ul>
+          <li><b>Identifiants volés</b> : selon l'ANSSI, les fuites de l'État partent souvent d'identifiants dérobés par des logiciels espions, sur des comptes sans double authentification. Le MFA est la première mesure.</li>
+          <li><b>Équipements exposés</b> : les attaquants ont repéré les contrôleurs de froid en scannant Internet. Ces équipements doivent être isolés dans un VLAN dédié, derrière un pare-feu, comme dans mon TP VLAN.</li>
+          <li><b>Mises à jour</b> : une seule faille non corrigée (Metabase) a ouvert 9 outils ministériels. Un inventaire à jour, par exemple avec GLPI, permet de savoir quoi patcher.</li>
+        </ul></div>
+        <div class="box"><h3>NIS2 en bref</h3><ul>
+          <li>Directive européenne qui étend les obligations de cybersécurité à beaucoup plus d'entreprises et de collectivités.</li>
+          <li>La France devait la transposer avant le 17 octobre 2024. En juillet 2026, la Commission européenne l'a renvoyée devant la Cour de justice de l'UE pour ce retard.</li>
+          <li>Le texte doit encore être voté dans les mêmes termes par les deux chambres avant son adoption définitive.</li>
+        </ul></div>
+      </div>
     </div>
-    <p class="src">Source : <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/rapport-activite-2025" target="_blank" rel="noopener">Cybermalveillance.gouv.fr, rapport d'activité 2025</a></p>
+    <p class="src">Sources : <a href="https://cyber.gouv.fr/actualites/campagnes-de-d%C3%A9stabilisation-et-sabotage-men%C3%A9es-%C3%A0-lencontre-des-int%C3%A9r%C3%AAts-fran%C3%A7ais-par-la-r%C3%A9publique-islamique-diran/" target="_blank" rel="noopener">ANSSI, 9 nov. 2026</a> · <a href="https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france" target="_blank" rel="noopener">Ministère des Affaires étrangères, 9 nov. 2026</a> · <a href="https://selectra.info/telecom/actualites/marche/cyberattaques-etat-2026-calendrier-mois-par-mois" target="_blank" rel="noopener">Selectra, relevé au 16 nov. 2026</a> · <a href="https://kulturegeek.fr/news-364398/cyberattaques-france-menace-niveau-grave-inedit-premier-ministre" target="_blank" rel="noopener">KultureGeek, 19 nov. 2026</a> · <a href="https://www.info.gouv.fr/public/index.php/communique/protection-des-donnees-des-francais-l-etat-poursuit-une-strategie-acceleree-de-securisation" target="_blank" rel="noopener">info.gouv.fr, 17 août 2026</a> · <a href="https://www.openkritis.de/eu/eu-nis-2-france.html" target="_blank" rel="noopener">OpenKRITIS, NIS2 en France</a></p>
   </div>
 </section>
 
@@ -398,7 +414,7 @@ const render=()=>{
 };
 fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;render();});
 render();
-const rows=[...P.map(p=>({t:p.t,c:p.c,h:p.f})),{t:"Veille technologique : la menace cyber en France",c:[6],h:"#veille"}];
+const rows=[...P.map(p=>({t:p.t,c:p.c,h:p.f})),{t:"Veille technologique : la cybermenace en France en 2026",c:[6],h:"#veille"}];
 const th=document.getElementById("synHead"),tb=document.getElementById("synBody"),tf=document.getElementById("synFoot");
 th.innerHTML=`<tr><th scope="col">Réalisation</th>${K.map((k,i)=>`<th scope="col" title="${esc(k)}"><span>C${i+1}</span><small>${esc(k)}</small></th>`).join("")}</tr>`;
 tb.innerHTML=rows.map(r=>`<tr><th scope="row"><a href="${esc(r.h)}"${r.h[0]==="#"?"":' target="_blank" rel="noopener"'}>${esc(r.t)}</a></th>${K.map((k,i)=>r.c.includes(i+1)?`<td class="ok" aria-label="Oui">✓</td>`:`<td aria-label="Non"></td>`).join("")}</tr>`).join("");
