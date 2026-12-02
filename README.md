@@ -20,6 +20,7 @@ Récupère tes PDF depuis ton site Wix et renomme-les exactement comme ci-dessou
 | `cv.pdf` | CV (à la racine du dépôt) |
 | `docs/redondance-stp.pdf` | Redondance LAN / Spanning Tree |
 | `docs/vlan-packet-tracer.pdf` | Architecture réseau et VLAN |
+| `docs/voip-packet-tracer.pdf` | Téléphonie IP (VoIP) sous Cisco Packet Tracer |
 | `docs/ad-ws2025-gpo-securite.pdf` | AD sous Windows Server 2025, GPO et sécurité |
 | `docs/ad-ws2016.pdf` | AD sous Windows Server 2016 |
 | `docs/ad-gpo.pdf` | Active Directory et stratégies de groupe |
