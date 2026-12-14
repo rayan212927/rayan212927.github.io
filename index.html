@@ -123,6 +123,18 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px s
 @media(max-width:800px){.tl{grid-template-columns:1fr}}
 @media(max-width:480px){.step{grid-template-columns:1fr;gap:4px}}
 
+/* stage */
+.stage{border-top:2px solid var(--line)}
+.st-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-bottom:28px}
+.st-head .cta{margin-top:8px}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-bottom:18px}
+.st-grid .box p{font-size:16px;margin:0}
+.st-steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.st-steps li{counter-increment:s;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:14px;font-size:15px}
+.st-steps li::before{content:counter(s);display:block;font-weight:800;font-size:24px;color:var(--em);line-height:1;margin-bottom:6px}
+.st-steps b{display:block;font-size:16px}
+@media(max-width:800px){.st-head{grid-template-columns:1fr}}
+
 /* veille */
 .veille{background:var(--soft);border-block:2px solid var(--line)}
 .v-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:28px}
@@ -186,6 +198,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#projets">Projets</a>
       <a href="#synthese">Synthèse E5</a>
       <a href="#parcours">Parcours</a>
+      <a href="#stage">Stage</a>
       <a href="#veille">Veille</a>
       <a href="#bts">BTS SIO</a>
       <a href="#contact">Contact</a>
@@ -306,6 +319,46 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="step"><time>2022</time><div><b>Brevet des collèges, mention assez bien</b><span class="where">Collège Marguerite Duras, Colombes</span></div></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="band stage" id="stage">
+  <div class="wrap">
+    <div class="st-head">
+      <div>
+        <span class="pill">Stage de 1re année · BTS SIO SISR</span>
+        <h2>Stage chez 01 Portable</h2>
+        <p>Stage dans une boutique de réparation de téléphones et de maintenance informatique à La Garenne-Colombes. J'y ai découvert comment on diagnostique une panne, comment on intervient sur le matériel et le système, et comment on vérifie le résultat avant de rendre l'appareil au client.</p>
+        <div class="cta">
+          <a class="btn pri" href="docs/rapport-stage-01-portable.pdf" target="_blank" rel="noopener">Lire mon rapport de stage (PDF) →</a>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Entreprise</dt><dd>01 Portable</dd></div>
+        <div><dt>Lieu</dt><dd>La Garenne-Colombes (92)</dd></div>
+        <div><dt>Activité</dt><dd>Réparation de téléphones et maintenance informatique</dd></div>
+        <div><dt>Clients</dt><dd>Principalement des particuliers</dd></div>
+      </dl>
+    </div>
+
+    <div class="st-grid">
+      <div class="box"><h3>Remplacement d'un composant</h3><p>Remplacement d'une carte mère : couper l'alimentation, repérer les câbles et les vis, poser une pièce compatible sans forcer, puis contrôler le BIOS/UEFI, la mémoire, le stockage et le démarrage.</p></div>
+      <div class="box"><h3>Installation de Windows</h3><p>Sauvegarde des données avec l'accord du client, préparation du support d'installation, choix du bon disque, installation des pilotes puis tests du réseau, du son, de l'affichage et des ports USB.</p></div>
+      <div class="box"><h3>Réparation de smartphone</h3><p>Écran, batterie, connecteur de charge ou panne logicielle : diagnostic avant tout démontage, outils de précision, batterie manipulée avec soin, puis test des fonctions concernées.</p></div>
+      <div class="box"><h3>Sécurité et données</h3><p>Ne consulter que les données utiles à l'intervention, ne jamais réinitialiser un appareil sans l'accord du client, et garder un poste de travail rangé.</p></div>
+    </div>
+
+    <h3 style="margin:32px 0 16px">Ma méthode de dépannage</h3>
+    <ol class="st-steps">
+      <li><b>Accueil</b>Recueillir et reformuler les symptômes</li>
+      <li><b>Observation</b>État extérieur, câbles, connecteurs</li>
+      <li><b>Diagnostic</b>Tests simples comparés aux symptômes</li>
+      <li><b>Préparation</b>Outils et plan de travail</li>
+      <li><b>Intervention</b>Seulement les opérations nécessaires</li>
+      <li><b>Validation</b>Refaire les tests utiles</li>
+      <li><b>Restitution</b>Expliquer au client avec des mots simples</li>
+    </ol>
+    <p class="src">Le lien avec l'option SISR : la même logique de dépannage sert en réseau. Quand un poste n'accède pas à Internet, on vérifie la configuration IP, la connectivité et les services, on corrige, puis on valide.</p>
   </div>
 </section>
 
